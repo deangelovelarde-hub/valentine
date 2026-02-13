@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Open This, Savannah-Grace 💌</title>
+
+<style>
+:root {
+  --pink1:#ffdde1;
+  --pink2:#ee9ca7;
+  --card:#ffffffcc;
+  --text:#2b2b2b;
+  --shadow: 0 20px 60px rgba(0,0,0,.18);
+  --yes:#22c55e;
+  --no:#ef4444;
+}
+
+* { box-sizing: border-box; }
+body{
+  margin:0;
+  min-height:100vh;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: radial-gradient(circle at top, var(--pink1), var(--pink2));
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  padding:40px 20px;
+  color:var(--text);
+}
+
+/* Screens */
+.screen{
+  width:min(820px, 100%);
+  background:var(--card);
+  border-radius:24px;
+  box-shadow:var(--shadow);
+  padding:30px;
+  position:absolute;
+  transition: opacity .6s ease, transform .6s ease;
+}
+.hidden{
+  opacity:0;
+  pointer-events:none;
+  transform: scale(.92);
+}
+
+/* Letter screen */
+.envelope{ text-align:center; }
+.envelope-icon{
+  font-size:80px;
+  animation: float 2.5s ease-in-out infinite;
+}
+@keyframes float{
+  0%,100%{ transform: translateY(0); }
+  50%{ transform: translateY(-10px); }
+}
+.letter{
+  margin-top:20px;
+  background:#fff;
+  border-radius:18px;
+  padding:20px;
+  box-shadow:0 10px 25px rgba(0,0,0,.12);
+  text-align:left;
+  line-height:1.55;
+}
+.open-btn{
+  margin-top:20px;
+  background: linear-gradient(135deg, #fb7185, #ef4444);
+  color:white;
+  border:none;
+  padding:14px 20px;
+  border-radius:14px;
+  font-weight:900;
+  cursor:pointer;
+  font-size:16px;
+  box-shadow:0 12px 25px rgba(0,0,0,.14);
+}
+
+/* Valentine screen */
+.title{
+  font-size: clamp(28px, 4vw, 44px);
+  margin:0 0 8px;
+}
+.subtitle{
+  margin:0 0 16px;
+  font-size:16px;
+  opacity:.92;
+  line-height:1.35;
+}
+
+/* Top feature cards (countdown/bod/love) */
+.row{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  align-items:stretch;
+  margin: 14px 0 18px;
+}
+.panel{
+  flex:1 1 240px;
+  background:#fff;
+  border-radius:18px;
+  padding:14px;
+  box-shadow:0 10px 25px rgba(0,0,0,.10);
+  border:1px solid rgba(0,0,0,.06);
+}
+.panel h3{
+  margin:0 0 8px;
+  font-size:15px;
+  opacity:.85;
+}
+.bigline{
+  font-weight:900;
+  font-size:18px;
+  line-height:1.25;
+}
+.mini{
+  opacity:.8;
+  font-size:13px;
+  margin-top:6px;
+}
+.softBtn{
+  width:100%;
+  background: linear-gradient(135deg, #a855f7, #ec4899);
+  color:white;
+  border:none;
+  padding:12px 14px;
+  border-radius:14px;
+  font-weight:900;
+  cursor:pointer;
+  margin-top:10px;
+}
+
+/* Meme line */
+.meme{
+  background:#fff;
+  border-radius:18px;
+  padding:16px;
+  box-shadow:0 10px 25px rgba(0,0,0,.1);
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  margin-bottom:16px;
+}
+.emoji{ font-size:32px; }
+
+/* Yes/No buttons */
+.buttons{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+}
+button{
+  border:none;
+  border-radius:14px;
+  padding:14px 18px;
+  font-weight:900;
+  cursor:pointer;
+  font-size:16px;
+  box-shadow:0 12px 25px rgba(0,0,0,.14);
+  transition: transform .08s ease, filter .2s ease;
+}
+button:active{ transform: translateY(2px) scale(.99); }
+.yes{
+  background: linear-gradient(135deg, #34d399, #16a34a);
+  color:white;
+}
+.no{
+  background: linear-gradient(135deg, #fb7185, #ef4444);
+  color:white;
+  position:relative;
+}
+
+.pill{
+  display:none;
+  margin-top:10px;
+  background: rgba(255,255,255,.65);
+  border:1px solid rgba(0,0,0,.06);
+  border-radius:999px;
+  padding:10px 12px;
+  font-size:13px;
+}
+.tiny{ opacity:.75; font-size:12px; margin-top:10px; }
+
+/* Date page */
+.center{ text-align:center; }
+.grid{
+  display:grid;
+  gap:14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top:18px;
+}
+@media (max-width: 560px){
+  .grid{ grid-template-columns: 1fr; }
+}
+.cardopt{
+  background:#fff;
+  border-radius:18px;
+  padding:16px;
+  box-shadow:0 10px 25px rgba(0,0,0,.10);
+  text-align:left;
+  border:1px solid rgba(0,0,0,.06);
+}
+.cardopt h3{ margin:0 0 6px; font-size:18px; }
+.cardopt p{ margin:0 0 12px; opacity:.9; line-height:1.35; }
+.smallrow{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+.tag{
+  font-size:12px;
+  background: rgba(255, 221, 225, .6);
+  border:1px solid rgba(0,0,0,.06);
+  padding:6px 10px;
+  border-radius:999px;
+}
+.choiceBtn{
+  width:100%;
+  background: linear-gradient(135deg, #fb7185, #ef4444);
+  color:white;
+  border:none;
+  padding:12px 14px;
+  border-radius:14px;
+  font-weight:900;
+  cursor:pointer;
+}
+.confirm{
+  display:none;
+  margin-top:18px;
+  background:#fff;
+  border-radius:18px;
+  padding:16px;
+  box-shadow:0 10px 25px rgba(0,0,0,.10);
+  border:1px solid rgba(0,0,0,.06);
+}
+
+/* Confetti */
+.confetti{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  display:none;
+}
+.confetti span{
+  position:absolute;
+  top:-12px;
+  width:10px; height:14px;
+  border-radius:2px;
+  opacity:.95;
+  animation: drop 1.4s linear forwards;
+}
+@keyframes drop{
+  to{ transform: translateY(110vh) rotate(720deg); opacity:1; }
+}
+</style>
+</head>
+<body>
+
+<div class="confetti" id="confetti"></div>
+
+<!-- 1) LETTER SCREEN (original style) -->
+<div class="screen envelope" id="letterScreen">
+  <div class="envelope-icon">💌</div>
+  <h1>Open This, Savannah-Grace</h1>
+
+  <div class="letter">
+    <p>Dear Savannah-Grace,</p>
+    <p>
+      I made this for you because <b>bod forbid</b> I do something normal for Valentine’s Day.
+      You deserve something a little extra, a little funny, and very us.
+    </p>
+    <p>
+      I appreciate you more than I can ever explain — your laugh, your smile,
+      and the way you make even random moments feel special.
+    </p>
+    <p>
+      Whenever you’re ready, open this letter. It leads to something important…
+      and something I fully expect you to make fun of.
+    </p>
+    <p>— Yours, always 💖</p>
+  </div>
+
+  <button class="open-btn" id="openLetter">Open Letter 💘</button>
+  <div class="tiny">P.S. If you press “no” later, that’s between you and the Valentine Police.</div>
+</div>
+
+<!-- 2) VALENTINE SCREEN (original design) -->
+<div class="screen hidden" id="valentineScreen">
+  <h1 class="title">Savannah-Grace, will you be my Valentine? 💘</h1>
+  <p class="subtitle" id="subtitle">
+    Bod forbid you press the wrong button... there may be cute consequences.
+  </p>
+
+  <div class="row">
+    <div class="panel">
+      <h3>⏳ Countdown to Valentine's Day</h3>
+      <div class="bigline" id="countdown">Loading…</div>
+      <div class="mini" id="countdownMini">Time better fly by I miss you already</div>
+    </div>
+
+    <div class="panel">
+      <h3>🤡 Bod Forbid Button</h3>
+      <div class="bigline" id="bodLine">Tap it. I dare you.</div>
+      <div class="mini">This exists because you bullied me into it.</div>
+      <button class="softBtn" id="bodBtn">BOD FORBID 😤</button>
+    </div>
+
+    <div class="panel">
+      <h3>💖 Why I love you</h3>
+      <div class="bigline" id="loveLine">Press the button for a reason.</div>
+      <div class="mini">Warning: may cause smiling.</div>
+      <button class="softBtn" id="loveBtn">Tell me 😉</button>
+    </div>
+  </div>
+
+  <div class="meme" aria-live="polite">
+    <div class="emoji" id="memeEmoji">🧠</div>
+    <p id="memeText">Me, pretending I'm calm while asking you this (I am not calm).</p>
+  </div>
+
+  <div class="buttons" id="btnRow">
+    <button class="yes" id="yesBtn">YES 💖</button>
+    <button class="no" id="noBtn">no 😐</button>
+  </div>
+
+  <div class="pill" id="pill"><span id="noCountText">No attempts: 0</span></div>
+  <div class="tiny">Tip: try pressing “no” (if you enjoy chaos) 😈</div>
+</div>
+
+<!-- 3) DATE PLAN SCREEN (your new plan + backups) -->
+<div class="screen hidden" id="dateScreen">
+  <div class="center">
+    <div style="font-size:52px;">🥳💐🍫</div>
+    <h1 class="title">I’ve created a plan for us 💘</h1>
+    <p class="subtitle">
+      I wanted to plan something special from start to finish… just us, our time, and a full day together.
+    </p>
+  </div>
+
+  <!-- MAIN PLAN -->
+  <div class="cardopt" style="margin-top:18px;">
+    <h3>🌹 Our Main Valentine Plan</h3>
+    <p style="line-height:1.5;">
+      🥪 <b>12:00–1:00 PM</b> – Quick bite (Subway or Chick-fil-A)<br/>
+      🧩 <b>1:00–2:00 PM</b> – Escape room adventure 🕵️‍♂️<br/>
+      😌 <b>2:30–5:00 PM</b> – Break / recharge time<br/>
+      🍦 <b>5:30 PM</b> – Ice cream date (mandatory sweetness)<br/>
+      🎬 <b>7:00 PM</b> – Movie together to end the night perfectly
+    </p>
+    <div class="smallrow">
+      <span class="tag">planned</span>
+      <span class="tag">thoughtful</span>
+      <span class="tag">full day together</span>
+    </div>
+    <button class="choiceBtn" data-choice="Main Plan 💘">This plan is perfect 💖</button>
+    <p class="tiny">My original master plan… because a full day with you sounded perfect.</p>
+  </div>
+
+  <div style="text-align:center; margin:24px 0 10px; font-weight:600;">
+    But… I also made a few other adventure options in case you like these too (you’re the boss)
+  </div>
+
+  <div class="grid" id="optionsGrid">
+    <div class="cardopt">
+      <h3>🎮 Level 99 Challenge Day</h3>
+      <p>Physical games, chaos mode, and me pretending I’m not competitive.</p>
+      <button class="choiceBtn" data-choice="Level 99 🎮">Pick this 💘</button>
+    </div>
+
+    <div class="cardopt">
+      <h3>🪞 Museum of Illusions (DC)</h3>
+      <p>Mind-bending photos + us acting like the main characters.</p>
+      <button class="choiceBtn" data-choice="Museum of Illusions 🪞">Pick this 💘</button>
+    </div>
+
+    <div class="cardopt">
+      <h3>🔫 Paintball Day</h3>
+      <p>So I can dramatically act like I didn’t just get hit.</p>
+      <button class="choiceBtn" data-choice="Paintball 🔫">Pick this 💘</button>
+    </div>
+
+    <div class="cardopt">
+      <h3>🐐 Petting Zoo Visit</h3>
+      <p>Cute animals + you = unbeatable combo.</p>
+      <button class="choiceBtn" data-choice="Petting Zoo 🐐">Pick this 💘</button>
+    </div>
+  </div>
+
+  <div class="confirm" id="confirmBox">
+    <h3 style="margin:0 0 8px;">Locked in ✅</h3>
+    <p style="margin:0; line-height:1.4;">
+      You chose: <b id="chosenText"></b>
+      <br/>Now screenshot this and send it to me as proof 😤💘
+    </p>
+    <p class="tiny">No matter what we pick, my favorite part is just getting to spend the whole day with you 💖</p>
+  </div>
+
+  <div class="tiny">Made with love + elite planning.</div>
+</div>
+
+<script>
+/* ===== SCREEN SWITCHING ===== */
+const letterScreen = document.getElementById("letterScreen");
+const valentineScreen = document.getElementById("valentineScreen");
+const dateScreen = document.getElementById("dateScreen");
+
+document.getElementById("openLetter").addEventListener("click", () => {
+  letterScreen.classList.add("hidden");
+  valentineScreen.classList.remove("hidden");
+});
+
+/* ===== CONFETTI ===== */
+function popConfetti(){
+  const confetti = document.getElementById("confetti");
+  confetti.style.display = "block";
+  confetti.innerHTML = "";
+  const pieces = 120;
+  for(let i=0;i<pieces;i++){
+    const s = document.createElement("span");
+    s.style.left = (Math.random()*100) + "vw";
+    s.style.animationDelay = (Math.random()*0.35) + "s";
+    const r = Math.floor(Math.random()*255);
+    const g = Math.floor(Math.random()*255);
+    const b = Math.floor(Math.random()*255);
+    s.style.background = `rgb(${r},${g},${b})`;
+    confetti.appendChild(s);
+  }
+  setTimeout(()=>{ confetti.style.display="none"; confetti.innerHTML=""; }, 1700);
+}
+
+/* ===== COUNTDOWN =====
+   Set target time here (local time):
+   new Date(year, monthIndex, day, hour, minute, second)
+   monthIndex: 1 = February
+*/
+const target = new Date(2026, 1, 14, 12, 0, 0); // Feb 14, 2026 12:00 PM
+const countdownEl = document.getElementById("countdown");
+const countdownMini = document.getElementById("countdownMini");
+
+function tickCountdown(){
+  const now = new Date();
+  let diff = target - now;
+
+  if(diff <= 0){
+    countdownEl.textContent = "IT'S TIME 💘";
+    countdownMini.textContent = "Bod forbid we waste a second 😤";
+    return;
+  }
+  const sec = Math.floor(diff/1000);
+  const days = Math.floor(sec / (3600*24));
+  const hrs  = Math.floor((sec % (3600*24)) / 3600);
+  const mins = Math.floor((sec % 3600) / 60);
+  const s    = sec % 60;
+
+  countdownEl.textContent =
+    `${days}d ${String(hrs).padStart(2,"0")}h ${String(mins).padStart(2,"0")}m ${String(s).padStart(2,"0")}s`;
+}
+tickCountdown();
+setInterval(tickCountdown, 1000);
+
+/* ===== BOD FORBID BUTTON ===== */
+const bodLine = document.getElementById("bodLine");
+const bodPhrases = [
+  "Bod forbid you miss me today 😌",
+  "Bod forbid you press YES already 😤",
+  "Bod forbid you steal my fries (again).",
+  "Bod forbid I’m the luckiest man alive.",
+  "Bod forbid you don’t let me take cute pics of you.",
+  "Bod forbid you stop being adorable for 5 seconds.",
+  "Bod forbid I bring you snacks and kisses."
+];
+document.getElementById("bodBtn").addEventListener("click", () => {
+  bodLine.textContent = bodPhrases[Math.floor(Math.random()*bodPhrases.length)];
+});
+
+/* ===== WHY I LOVE YOU ===== */
+const loveLine = document.getElementById("loveLine");
+const loveReasons = [
+  "I love your laugh — it’s my favorite sound.",
+  "I love how you make fun of me but still love me anyway 😭",
+  "I love how pretty you are (and how you somehow get prettier).",
+  "I love the way you light up when you’re excited about something.",
+  "I love how you’re sweet, but also a menace (in the best way).",
+  "I love how you make boring moments feel fun.",
+  "I love your smile. It genuinely makes my day.",
+  "I love that you’re my best friend and my favorite person.",
+  "I love how you’re you — and I wouldn’t change a thing."
+];
+document.getElementById("loveBtn").addEventListener("click", () => {
+  loveLine.textContent = loveReasons[Math.floor(Math.random()*loveReasons.length)];
+});
+
+/* ===== VALENTINE YES/NO CHAOS ===== */
+const memeEmoji = document.getElementById("memeEmoji");
+const memeText = document.getElementById("memeText");
+const subtitle = document.getElementById("subtitle");
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const pill = document.getElementById("pill");
+const noCountText = document.getElementById("noCountText");
+
+let noCount = 0;
+
+const memes = [
+  { e:"🥺", t:"Please say yes. My heart is doing backflips." },
+  { e:"🧎‍♂️", t:"I am respectfully asking on my knees." },
+  { e:"🐶", t:"Imagine a puppy here. It wants you to press YES." },
+  { e:"📈", t:"Relationship ROI says YES is the optimal choice." },
+  { e:"🧸", t:"I brought snacks and hugs as a peace offering." },
+  { e:"👮‍♀️", t:"Bod Forbid Police here. This is a YES-only zone." },
+  { e:"💘", t:"This button is allergic to NO. It keeps running away." }
+];
+
+function randomMeme(){
+  const pick = memes[Math.floor(Math.random()*memes.length)];
+  memeEmoji.textContent = pick.e;
+  memeText.textContent = pick.t;
+}
+
+function moveNo(){
+  const rect = valentineScreen.getBoundingClientRect();
+  const btn = noBtn.getBoundingClientRect();
+  const pad = 18;
+  const maxX = rect.width - btn.width - pad;
+  const maxY = rect.height - btn.height - pad;
+  const x = Math.max(pad, Math.floor(Math.random()*maxX));
+  const y = Math.max(pad, Math.floor(Math.random()*maxY));
+  noBtn.style.position = "absolute";
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+function scaleYes(){
+  const scale = Math.min(1 + noCount*0.12, 2.2);
+  yesBtn.style.transform = `scale(${scale})`;
+  yesBtn.style.filter = `brightness(${Math.min(1 + noCount*0.06, 1.35)})`;
+}
+
+noBtn.addEventListener("mouseenter", () => {
+  if(noCount >= 1) moveNo();
+});
+
+noBtn.addEventListener("click", (e) => {
+  e.preventDefault();
+  noCount++;
+  randomMeme();
+  pill.style.display = "inline-flex";
+  noCountText.textContent = `No attempts: ${noCount}`;
+  scaleYes();
+
+  if(noCount === 1) subtitle.textContent = "You pressed no… interesting. Try again 😇";
+  if(noCount === 2) subtitle.textContent = "Ok now the NO button is getting shy.";
+  if(noCount >= 3) subtitle.textContent = "Bod forbid you just press YES already 😏";
+  if(noCount >= 2) moveNo();
+});
+
+yesBtn.addEventListener("click", (e) => {
+  e.preventDefault();
+  popConfetti();
+  setTimeout(() => {
+    valentineScreen.classList.add("hidden");
+    dateScreen.classList.remove("hidden");
+  }, 450);
+});
+
+/* ===== DATE SELECTION CONFIRM ===== */
+const confirmBox = document.getElementById("confirmBox");
+const chosenText = document.getElementById("chosenText");
+
+document.getElementById("dateScreen").addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-choice]");
+  if(!btn) return;
+  const choice = btn.getAttribute("data-choice");
+  chosenText.textContent = choice;
+  confirmBox.style.display = "block";
+  popConfetti();
+});
+</script>
+
+</body>
+</html>
